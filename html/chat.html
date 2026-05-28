@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .nav-item { color: #94a3b8; transition: all 0.2s; }
+        .nav-item.active { color: #2563eb; }
+        .hidden-view { display: none !important; }
+        /* Smooth scrolling for messages */
+        #messages-container { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+<div class="w-full max-w-[375px] bg-[#f8fafc] rounded-[2rem] shadow-2xl overflow-hidden aspect-[9/19] flex flex-col relative border border-gray-200">
+
+    <div id="list-view" class="flex flex-col h-full">
+        <div class="px-6 pt-10 pb-4 bg-white border-b border-gray-100">
+            <h1 class="text-xl font-bold text-gray-800">Messages</h1>
+        </div>
+        <div class="flex-1 p-4 overflow-y-auto space-y-4">
+            <button onclick="openChat('Admin Office')" class="w-full flex items-center gap-3 p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:bg-gray-50 transition active:scale-[0.98]">
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center font-bold text-blue-600">A</div>
+                <div class="flex-1 text-left">
+                    <p class="text-sm font-bold text-gray-800">Admin Office</p>
+                    <p class="text-[10px] text-gray-500 truncate">Status, Approval, Concerns</p>
+                </div>
+            </button>
+            <button onclick="openChat('System Support')" class="w-full flex items-center gap-3 p-3 bg-white rounded-2xl shadow-sm border border-gray-100 hover:bg-gray-50 transition active:scale-[0.98]">
+                <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center font-bold text-emerald-600">S</div>
+                <div class="flex-1 text-left">
+                    <p class="text-sm font-bold text-gray-800">System Support</p>
+                    <p class="text-[10px] text-gray-500 truncate">Technical issues or bugs</p>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <div id="chat-window" class="hidden-view flex flex-col h-full bg-white">
+        <div class="px-4 pt-10 pb-4 flex items-center bg-white border-b border-gray-100">
+            <button onclick="closeChat()" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition-all active:scale-90">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <h1 id="chat-title" class="ml-3 text-lg font-bold text-gray-800">Chat</h1>
+        </div>
+
+        <div id="messages-container" class="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50"></div>
+
+        <div class="p-4 bg-white border-t border-gray-100 flex gap-2">
+            <input id="message-input" type="text" placeholder="Type a message..." class="flex-1 text-xs border border-gray-200 rounded-full px-4 py-2 outline-none focus:border-blue-500">
+            <button onclick="sendMessage()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full text-xs font-bold transition">Send</button>
+        </div>
+    </div>
+
+    <div class="bg-white border-t border-gray-100 p-4 flex justify-around items-center">
+        <a href="dashboard.html" class="nav-item flex flex-col items-center gap-1 text-[10px] font-bold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Home
+        </a>
+        <a href="chat.html" class="nav-item active flex flex-col items-center gap-1 text-[10px] font-bold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            Chat
+        </a>
+    </div>
+</div>
+
+<script>
+    function openChat(name) {
+        document.getElementById('list-view').classList.add('hidden-view');
+        document.getElementById('chat-window').classList.remove('hidden-view');
+        document.getElementById('chat-title').innerText = name;
+        document.getElementById('messages-container').innerHTML = '';
+    }
+
+    function closeChat() {
+        document.getElementById('list-view').classList.remove('hidden-view');
+        document.getElementById('chat-window').classList.add('hidden-view');
+    }
+
+    function sendMessage() {
+        const input = document.getElementById('message-input');
+        const container = document.getElementById('messages-container');
+        const userText = input.value.toLowerCase();
+
+        if (input.value.trim() !== "") {
+            container.innerHTML += `<div class="flex justify-end"><div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none text-xs shadow-md">${input.value}</div></div>`;
+            input.value = "";
+            container.scrollTop = container.scrollHeight;
+
+            let response = "Thank you for your inquiry. Our team has received your message and we will provide an update shortly.";
+            if (userText.includes("status")) response = "Your request is currently under review by our processing team.";
+            else if (userText.includes("approved")) response = "Approval updates are sent via email. Please check your inbox or the 'Track' tab.";
+            else if (userText.includes("bug") || userText.includes("error")) response = "We apologize for the inconvenience. Our developers are already looking into this.";
+            else if (userText.includes("thank")) response = "You're very welcome! Let us know if you need any more assistance.";
+
+            setTimeout(() => {
+                container.innerHTML += `
+                        <div class="flex justify-start">
+                            <div class="bg-white p-3 rounded-2xl rounded-tl-none text-xs shadow-sm border border-gray-200 text-gray-700">
+                                <strong>Staff:</strong> ${response}
+                            </div>
+                        </div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 800);
+        }
+    }
+</script>
+</body>
+</html>

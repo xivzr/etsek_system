@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Approved Requests</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .geo-header { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+        .phone { width: 95%; max-width: 800px; min-height: 800px; }
+        .card { transition: transform 0.2s, box-shadow 0.2s; }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="phone bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col relative">
+
+    <!-- Header -->
+    <div class="geo-header relative p-8">
+        <div class="flex items-center justify-between z-10">
+            <div>
+                <h1 class="text-white text-2xl font-bold">Approved</h1>
+                <p class="text-green-100 text-sm font-medium mt-1">Successfully processed requests</p>
+            </div>
+            <a href="staff-dashboard.html" class="text-white bg-white/20 p-2 rounded-full hover:bg-white/30 transition">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </a>
+        </div>
+        <div class="mt-6 inline-block bg-white/10 text-white text-[10px] px-3 py-1 rounded-full border border-white/20 uppercase tracking-widest" id="currentDate"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto px-8 py-8">
+        <div class="space-y-4">
+
+            <!-- Approved Card -->
+            <div class="card bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <p class="text-sm font-bold text-gray-800">John Doe</p>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Good Moral Certificate</p>
+                    </div>
+                    <span class="text-[10px] bg-green-50 text-green-600 px-2 py-1 rounded-full font-bold uppercase">Released</span>
+                </div>
+                <button onclick="openModal('John Doe', 'Good Moral Certificate', 'ID: 2024-5544\nDept: BSIT\nApproved Date: May 20, 2026\nVerified by: Registrar Office')"
+                        class="w-full py-3 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-black transition">View Receipt</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="requestModal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] p-6 w-full max-w-[340px] relative shadow-2xl">
+        <h2 id="modalTitle" class="text-lg font-bold text-gray-800 mb-2">Details</h2>
+        <p id="modalSub" class="text-[10px] text-green-600 font-bold uppercase mb-4"></p>
+
+        <p id="modalBody" class="text-sm text-gray-600 bg-gray-50 p-4 rounded-xl border border-gray-100 mb-6 whitespace-pre-line"></p>
+
+        <button onclick="closeModal()" class="w-full py-3 bg-green-600 text-white rounded-2xl font-bold hover:bg-green-700 transition">Close</button>
+    </div>
+</div>
+
+<script>
+    document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+
+    function openModal(name, request, details) {
+        document.getElementById('modalTitle').innerText = name;
+        document.getElementById('modalSub').innerText = request;
+        document.getElementById('modalBody').innerText = details;
+        document.getElementById('requestModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('requestModal').classList.add('hidden');
+    }
+</script>
+</body>
+</html>

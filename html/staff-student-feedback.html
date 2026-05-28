@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Student Feedback</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .geo-header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .phone { width: 95%; max-width: 800px; min-height: 800px; }
+        .nav-btn { display: flex; flex-direction: column; align-items: center; color: #94a3b8; transition: 0.2s; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="phone bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col relative">
+
+    <!-- Header -->
+    <div class="geo-header relative p-8">
+        <div class="flex items-center gap-4 z-10">
+            <a href="staff-dashboard.html" class="text-white hover:bg-white/20 p-2 rounded-full transition">←</a>
+            <h1 class="text-white text-2xl font-bold">Student Feedback</h1>
+        </div>
+    </div>
+
+    <!-- Feedback List -->
+    <div class="flex-1 overflow-y-auto px-8 py-8 space-y-4">
+
+        <!-- Feedback Card 1 -->
+        <div class="bg-white border border-gray-100 p-5 rounded-2xl shadow-sm">
+            <div class="flex justify-between items-start mb-2">
+                <p class="text-sm font-bold text-gray-800">Maria Santos</p>
+                <span class="text-[10px] font-bold text-yellow-500 bg-yellow-50 px-2 py-1 rounded-lg">★★★★☆</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">"The system is fast and easy to navigate! Great work on the tracker feature."</p>
+            <p class="text-[10px] text-gray-400">May 22, 2026</p>
+        </div>
+
+        <!-- Feedback Card 2 -->
+        <div class="bg-white border border-gray-100 p-5 rounded-2xl shadow-sm">
+            <div class="flex justify-between items-start mb-2">
+                <p class="text-sm font-bold text-gray-800">Juan Dela Cruz</p>
+                <span class="text-[10px] font-bold text-yellow-500 bg-yellow-50 px-2 py-1 rounded-lg">★★★★★</span>
+            </div>
+            <p class="text-xs text-gray-600 mb-3">"Very helpful for our document requests. Saved me a lot of time waiting in line."</p>
+            <p class="text-[10px] text-gray-400">May 20, 2026</p>
+        </div>
+
+        <!-- Empty State / More Items -->
+        <div class="text-center py-10">
+            <p class="text-xs text-gray-400">No more feedback to show.</p>
+        </div>
+    </div>
+
+    <!-- Footer / Back to Dash -->
+    <div class="p-6 border-t">
+        <a href="staff-dashboard.html" class="block w-full py-3 bg-gray-100 text-gray-600 text-center rounded-2xl font-bold text-sm hover:bg-gray-200 transition">Back to Dashboard</a>
+    </div>
+</div>
+</body>
+</html>
