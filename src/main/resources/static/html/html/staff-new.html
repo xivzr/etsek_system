@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | New Request</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="w-full max-w-[375px] bg-white rounded-[2.5rem] shadow-2xl h-[700px] flex flex-col overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="p-6 pt-10 flex items-center gap-4 bg-white border-b border-gray-100">
+
+        <button onclick="location.href='dashboard.html'"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 transition-all active:scale-90">
+
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M15 19l-7-7 7-7"/>
+            </svg>
+
+        </button>
+
+        <h1 class="text-xl font-extrabold text-gray-800">
+            New Request
+        </h1>
+
+    </div>
+
+    <!-- FORM CONTENT -->
+    <div class="p-8 space-y-6 flex-1 overflow-y-auto">
+
+        <!-- SELECT DOCUMENT -->
+        <div>
+
+            <label class="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+                Select Document
+            </label>
+
+            <select id="docSelect"
+                    class="w-full p-4 bg-gray-50 rounded-2xl border border-gray-200 font-bold outline-none focus:border-indigo-500">
+
+                <option value="coe-form.html">Certificate of Enrollment</option>
+                <option value="tor.html">Transcript of Records</option>
+                <option value="cog-form.html">Good Moral Character</option>
+                <option value="cor.html">Certificate of Registration</option>
+                <option value="diploma.html">Diploma</option>
+                <option value="dropping.html">Dropping Form</option>
+                <option value="grades.html">Copy of Grades</option>
+                <option value="id.html">ID Replacement</option>
+                <option value="plotting.html">Plotting Form</option>
+                <option value="shifting.html">Shifting Form</option>
+
+            </select>
+
+        </div>
+
+        <!-- COPIES -->
+        <div>
+
+            <label class="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+                Copies
+            </label>
+
+            <div class="flex items-center gap-3">
+
+                <button type="button"
+                        onclick="updateQty(-1)"
+                        class="w-10 h-10 rounded-xl bg-gray-100 font-bold text-lg hover:bg-gray-200">
+                    -
+                </button>
+
+                <span id="qty"
+                      class="text-lg font-extrabold w-8 text-center">
+                        1
+                    </span>
+
+                <button type="button"
+                        onclick="updateQty(1)"
+                        class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold text-lg hover:bg-indigo-700">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- PURPOSE -->
+        <div>
+
+            <label class="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">
+                Purpose / Reason
+            </label>
+
+            <textarea id="purpose"
+                      class="w-full p-4 bg-gray-50 rounded-2xl border border-gray-200 text-sm h-28 focus:border-indigo-500 outline-none transition-all"
+                      placeholder="e.g., Scholarship application..."></textarea>
+
+            <p id="errorMsg"
+               class="text-red-500 text-[10px] font-bold mt-1 hidden">
+                Please enter a valid purpose or reason.
+            </p>
+
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button onclick="goToForm()"
+                class="w-full bg-indigo-950 text-white py-4 rounded-2xl font-bold hover:bg-black transition active:scale-[0.98]">
+
+            Proceed to Request
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    // DEFAULT COPIES
+    let count = 1;
+
+    // UPDATE QUANTITY
+    function updateQty(val) {
+
+        count = Math.max(1, count + val);
+
+        document.getElementById('qty').innerText = count;
+    }
+
+    // SUBMIT REQUEST
+    function goToForm() {
+
+        const selectedForm = document.getElementById('docSelect').value;
+
+        const purposeInput = document.getElementById('purpose');
+
+        const errorMsg = document.getElementById('errorMsg');
+
+        const purposeValue = purposeInput.value.trim();
+
+        // VALIDATION
+        if (purposeValue === "") {
+
+            purposeInput.classList.add("border-red-500");
+
+            errorMsg.classList.remove("hidden");
+
+            purposeInput.focus();
+
+            return;
+        }
+
+        // REMOVE ERROR
+        purposeInput.classList.remove("border-red-500");
+
+        errorMsg.classList.add("hidden");
+
+        // GET CURRENT REQUEST COUNT
+        let pending = parseInt(localStorage.getItem("pending")) || 0;
+
+        // ADD REQUEST
+        pending++;
+
+        // SAVE TO LOCAL STORAGE
+        localStorage.setItem("pending", pending);
+
+        // OPTIONAL SAVE DETAILS
+        localStorage.setItem("lastPurpose", purposeValue);
+        localStorage.setItem("lastCopies", count);
+
+        // ENCODE PURPOSE
+        const encodedPurpose = encodeURIComponent(purposeValue);
+
+        // REDIRECT TO FORM
+        window.location.href =
+            selectedForm +
+            '?qty=' + count +
+            '&purpose=' + encodedPurpose;
+    }
+
+</script>
+
+</body>
+</html>

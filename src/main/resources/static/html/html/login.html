@@ -1,0 +1,289 @@
+<!-- ========================= -->
+<!-- LOGIN.HTML -->
+<!-- ========================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .geo-header {
+            position: relative;
+            height: 90px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #1e3a8a;
+        }
+
+        .rect1 {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: #2563eb;
+            top: -60px;
+            right: -40px;
+            transform: rotate(18deg);
+            border-radius: 6px;
+        }
+
+        .rect2 {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.08);
+            bottom: -25px;
+            left: 20px;
+            transform: rotate(12deg);
+            border-radius: 4px;
+        }
+
+        .rect3 {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.12);
+            top: 8px;
+            left: -8px;
+            transform: rotate(-8deg);
+            border-radius: 3px;
+        }
+
+        .rect4 {
+            position: absolute;
+            width: 100px;
+            height: 8px;
+            background: rgba(255,255,255,0.15);
+            bottom: 18px;
+            right: 30px;
+            transform: rotate(18deg);
+            border-radius: 2px;
+        }
+
+        .rect-floor {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 22px;
+            background: #f3f6fb;
+            border-radius: 14px 14px 0 0;
+        }
+
+        .header-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: calc(100% - 22px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 16px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 50%;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .login-card {
+            background: linear-gradient(160deg, #ffffff 60%, #dbeafe 100%);
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 24px rgba(30,58,138,0.10);
+            padding: 1.5rem;
+            width: 100%;
+        }
+
+        .field-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .field-input {
+            width: 100%;
+            border: 1.5px solid #d1d5db;
+            border-radius: 9999px;
+            padding: 0.55rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .pw-wrap {
+            position: relative;
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            color: white;
+            font-weight: 700;
+            border-radius: 9999px;
+            padding: 0.75rem;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="phone w-full max-w-sm bg-[#f3f6fb] rounded-[3rem] shadow-2xl overflow-hidden aspect-[9/19] flex flex-col">
+
+    <!-- HEADER -->
+    <div class="geo-header">
+
+        <div class="rect1"></div>
+        <div class="rect2"></div>
+        <div class="rect3"></div>
+        <div class="rect4"></div>
+        <div class="rect-floor"></div>
+
+        <div class="header-bar">
+
+            <span class="back-btn" onclick="history.back()">
+                ←
+            </span>
+
+            <span class="header-title">
+                Login
+            </span>
+
+        </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="flex-1 flex items-center justify-center px-5">
+
+        <div class="login-card">
+
+            <div class="text-center mb-4">
+
+                <h1 class="text-2xl font-bold">
+                    e-Tsek
+                </h1>
+
+                <p class="text-xs text-gray-500">
+                    Digital Request System
+                </p>
+
+            </div>
+
+            <!-- STUDENT ID -->
+            <label class="field-label">
+                Student ID
+            </label>
+
+            <input
+                    id="studentId"
+                    class="field-input mb-3"
+                    type="text"
+                    maxlength="6"
+                    placeholder="Enter 6-digit ID"
+            >
+
+            <!-- PASSWORD -->
+            <label class="field-label">
+                Password
+            </label>
+
+            <div class="pw-wrap mb-4">
+
+                <input
+                        id="password"
+                        class="field-input"
+                        type="password"
+                        placeholder="Enter Password"
+                >
+
+            </div>
+
+            <!-- LOGIN BUTTON -->
+            <button
+                    class="btn-login"
+                    onclick="handleLogin()"
+            >
+                LOGIN
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function handleLogin() {
+
+        const studentId =
+            document.getElementById("studentId")
+                .value
+                .trim();
+
+        const password =
+            document.getElementById("password")
+                .value
+                .trim();
+
+        // VALIDATION
+        if (!studentId || !password) {
+
+            alert("Please fill all fields");
+            return;
+        }
+
+        // ONLY 6 DIGITS
+        if (!/^\d{6}$/.test(studentId)) {
+
+            alert("Student ID must be exactly 6 digits");
+            return;
+        }
+
+        // SAVE LOGIN SESSION
+        const user = {
+
+            studentId: studentId,
+            fullName: "Student User"
+
+        };
+
+        localStorage.setItem(
+            "loggedUser",
+            JSON.stringify(user)
+        );
+
+        alert("✅ Login Successful");
+
+        // REDIRECT
+        window.location.href =
+            "dashboard.html";
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,30 +1,20 @@
 package com.WS101.etsek_system.controller;
 
 import com.WS101.etsek_system.model.Message;
-import com.WS101.etsek_system.service.ChatService;
+import com.WS101.etsek_system.repository.MessageRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/chat")
-@CrossOrigin("*")
-
+@CrossOrigin(origins = "*")
 public class ChatController {
 
-    private final ChatService chatService;
-
-    public ChatController(ChatService chatService) {
-        this.chatService = chatService;
-    }
+    @Autowired
+    private MessageRepository messageRepository;
 
     @PostMapping
     public Message sendMessage(@RequestBody Message message) {
-        return chatService.sendMessage(message);
-    }
-
-    @GetMapping
-    public List<Message> getMessages() {
-        return chatService.getMessages();
+        return messageRepository.save(message);
     }
 }

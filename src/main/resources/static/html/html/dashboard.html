@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .nav-item { color: #94a3b8; transition: all 0.2s; }
+        .nav-item.active { color: #2563eb; }
+        #menuDrawer { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+<div class="w-full max-w-[375px] bg-[#f8fafc] rounded-[2rem] shadow-2xl overflow-hidden aspect-[9/19] flex flex-col relative border border-gray-200">
+
+    <!-- HEADER -->
+    <div class="px-6 pt-10 pb-4 flex justify-between items-center bg-transparent">
+
+        <h1 class="text-xl font-bold text-gray-800">
+            e-Tsek | Dashboard
+        </h1>
+
+        <button onclick="toggleMenu()" class="text-gray-700">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+            </svg>
+        </button>
+
+    </div>
+
+    <!-- MENU DRAWER -->
+    <div id="menuDrawer"
+         class="absolute top-0 right-0 w-full h-full bg-white z-50 p-8 transform translate-x-full shadow-2xl">
+
+        <button onclick="toggleMenu()" class="mb-8 font-bold text-gray-500">
+            ✕ Close
+        </button>
+
+        <nav class="space-y-6 text-xl font-semibold">
+            <a href="profile.html" class="block">Profile</a>
+            <a href="history.html" class="block">History</a>
+            <a href="feedback.html" class="block">Feedback</a>
+            <a href="index.html" class="block text-red-500 pt-6 border-t">Logout</a>
+        </nav>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="flex-1 p-6 overflow-y-auto">
+
+        <!-- WELCOME -->
+        <div class="bg-blue-600 p-6 rounded-3xl shadow-blue-200 shadow-xl mb-8 text-white">
+
+            <h2 class="text-lg font-bold">
+                Hello, Uepians! 👋
+            </h2>
+
+            <p class="text-blue-100 text-xs font-medium mt-1">
+                BS Information Technology, 2nd Year
+            </p>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <h3 class="text-sm font-bold text-gray-800 mb-4 px-1">
+            Quick Actions
+        </h3>
+
+        <div class="grid grid-cols-2 gap-4 mb-8">
+
+            <!-- NEW REQUEST -->
+            <button onclick="window.location.href='new-request.html'"
+                    class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center gap-3">
+
+                <div class="p-3 bg-blue-50 text-blue-600 rounded-full">
+
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+
+                </div>
+
+                <span class="text-xs font-bold text-blue-700">
+                        New Request
+                    </span>
+
+            </button>
+
+            <!-- TRACK STATUS -->
+            <button onclick="window.location.href='history.html'"
+                    class="bg-white p-5 rounded-3xl shadow-sm border border-gray-100 flex flex-col items-center gap-3">
+
+                <div class="p-3 bg-blue-50 text-blue-600 rounded-full">
+
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2"
+                              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                    </svg>
+
+                </div>
+
+                <span class="text-xs font-bold text-blue-700">
+                        Track Status
+                    </span>
+
+            </button>
+
+        </div>
+
+        <!-- ACTIVITY -->
+        <h3 class="text-sm font-bold text-gray-800 mb-4 px-1">
+            Activity
+        </h3>
+
+        <div class="grid grid-cols-2 gap-3">
+
+            <!-- COMPLETED -->
+            <div class="bg-white p-4 rounded-3xl border border-gray-100 text-center shadow-sm">
+
+                <p id="completedCount" class="text-xl font-black text-gray-800">
+                    0
+                </p>
+
+                <p class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                    Completed
+                </p>
+
+            </div>
+
+            <!-- READY -->
+            <div class="bg-white p-4 rounded-3xl border border-gray-100 text-center shadow-sm">
+
+                <p id="readyCount" class="text-xl font-black text-gray-800">
+                    0
+                </p>
+
+                <p class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                    Ready
+                </p>
+
+            </div>
+
+            <!-- REQUESTED -->
+            <div class="bg-white p-4 rounded-3xl border border-gray-100 text-center shadow-sm">
+
+                <p id="pendingCount" class="text-xl font-black text-gray-800">
+                    0
+                </p>
+
+                <p class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                    Requested
+                </p>
+
+            </div>
+
+            <!-- REJECTED -->
+            <div class="bg-white p-4 rounded-3xl border border-gray-100 text-center shadow-sm">
+
+                <p id="rejectedCount" class="text-xl font-black text-gray-800">
+                    0
+                </p>
+
+                <p class="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
+                    Rejected
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <div class="bg-white border-t border-gray-100 p-4 flex justify-around items-center">
+
+        <!-- HOME -->
+        <a href="dashboard.html"
+           class="nav-item active flex flex-col items-center gap-1 text-[10px] font-bold">
+
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2"
+                      d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+
+            Home
+
+        </a>
+
+        <!-- REQUEST -->
+        <a href="new-request.html"
+           class="nav-item flex flex-col items-center gap-1 text-[10px] font-bold">
+
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+            </svg>
+
+            Request
+
+        </a>
+
+        <!-- TRACK -->
+        <a href="history.html"
+           class="nav-item flex flex-col items-center gap-1 text-[10px] font-bold">
+
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2"
+                      d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+
+            Track
+
+        </a>
+
+        <!-- CHAT -->
+        <a href="chat.html"
+           class="nav-item flex flex-col items-center gap-1 text-[10px] font-bold">
+
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2"
+                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+
+            Chat
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    // TOGGLE MENU
+    function toggleMenu() {
+
+        document
+            .getElementById('menuDrawer')
+            .classList
+            .toggle('translate-x-full');
+    }
+
+    // LOAD COUNTS
+    let pending = parseInt(localStorage.getItem("pending")) || 0;
+    let completed = parseInt(localStorage.getItem("completed")) || 0;
+    let rejected = parseInt(localStorage.getItem("rejected")) || 0;
+    let ready = parseInt(localStorage.getItem("ready")) || 0;
+
+    // DISPLAY COUNTS
+    function updateDashboard() {
+
+        document.getElementById("pendingCount").innerText = pending;
+        document.getElementById("completedCount").innerText = completed;
+        document.getElementById("rejectedCount").innerText = rejected;
+        document.getElementById("readyCount").innerText = ready;
+    }
+
+    // INITIAL DISPLAY
+    updateDashboard();
+
+    // COMPLETE REQUEST
+    function markCompleted() {
+
+        pending--;
+        completed++;
+        ready++;
+
+        localStorage.setItem("pending", pending);
+        localStorage.setItem("completed", completed);
+        localStorage.setItem("ready", ready);
+
+        updateDashboard();
+    }
+
+    // REJECT REQUEST
+    function markRejected() {
+
+        pending--;
+        rejected++;
+
+        localStorage.setItem("pending", pending);
+        localStorage.setItem("rejected", rejected);
+
+        updateDashboard();
+    }
+
+    // AUTO REFRESH COUNTS
+    window.addEventListener("storage", function () {
+
+        pending = parseInt(localStorage.getItem("pending")) || 0;
+        completed = parseInt(localStorage.getItem("completed")) || 0;
+        rejected = parseInt(localStorage.getItem("rejected")) || 0;
+        ready = parseInt(localStorage.getItem("ready")) || 0;
+
+        updateDashboard();
+    });
+
+</script>
+
+</body>
+</html>

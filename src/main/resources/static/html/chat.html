@@ -10,7 +10,8 @@
         body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
         .nav-item { color: #94a3b8; transition: all 0.2s; }
         .nav-item.active { color: #2563eb; }
-        .hidden-view { display: none !important; }
+        .hidden-view {
+            display: none; }
         /* Smooth scrolling for messages */
         #messages-container { scroll-behavior: smooth; }
     </style>
@@ -72,45 +73,131 @@
 </div>
 
 <script>
+
+    let currentChat = "";
+
+    const listView = document.getElementById("list-view");
+    const chatWindow = document.getElementById("chat-window");
+    const chatTitle = document.getElementById("chat-title");
+    const messagesContainer = document.getElementById("messages-container");
+    const messageInput = document.getElementById("message-input");
+
     function openChat(name) {
-        document.getElementById('list-view').classList.add('hidden-view');
-        document.getElementById('chat-window').classList.remove('hidden-view');
-        document.getElementById('chat-title').innerText = name;
-        document.getElementById('messages-container').innerHTML = '';
+
+        currentChat = name;
+
+        listView.style.display = "none";
+        chatWindow.style.display = "flex";
+
+        chatTitle.innerText = name;
+
+        loadMessages();
     }
 
     function closeChat() {
-        document.getElementById('list-view').classList.remove('hidden-view');
-        document.getElementById('chat-window').classList.add('hidden-view');
+
+        listView.style.display = "flex";
+        chatWindow.style.display = "none";
     }
 
-    function sendMessage() {
-        const input = document.getElementById('message-input');
-        const container = document.getElementById('messages-container');
-        const userText = input.value.toLowerCase();
+    async function loadMessages() {
 
-        if (input.value.trim() !== "") {
-            container.innerHTML += `<div class="flex justify-end"><div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none text-xs shadow-md">${input.value}</div></div>`;
-            input.value = "";
-            container.scrollTop = container.scrollHeight;
+        try {
 
-            let response = "Thank you for your inquiry. Our team has received your message and we will provide an update shortly.";
-            if (userText.includes("status")) response = "Your request is currently under review by our processing team.";
-            else if (userText.includes("approved")) response = "Approval updates are sent via email. Please check your inbox or the 'Track' tab.";
-            else if (userText.includes("bug") || userText.includes("error")) response = "We apologize for the inconvenience. Our developers are already looking into this.";
-            else if (userText.includes("thank")) response = "You're very welcome! Let us know if you need any more assistance.";
+            const response = await fetch("/api/chat");
 
-            setTimeout(() => {
-                container.innerHTML += `
-                        <div class="flex justify-start">
-                            <div class="bg-white p-3 rounded-2xl rounded-tl-none text-xs shadow-sm border border-gray-200 text-gray-700">
-                                <strong>Staff:</strong> ${response}
+            const messages = await response.json();
+
+            messagesContainer.innerHTML = "";
+
+            messages.forEach(msg => {
+
+                if(msg.sender === "Student") {
+
+                    messagesContainer.innerHTML += `
+                        <div class="flex justify-end">
+                            <div class="bg-blue-600 text-white p-3 rounded-2xl rounded-tr-none text-xs shadow-md max-w-[75%]">
+                                ${msg.message}
                             </div>
-                        </div>`;
-                container.scrollTop = container.scrollHeight;
-            }, 800);
+                        </div>
+                    `;
+
+                } else {
+
+                    messagesContainer.innerHTML += `
+                        <div class="flex justify-start">
+                            <div class="bg-white p-3 rounded-2xl rounded-tl-none text-xs shadow-sm border border-gray-200 text-gray-700 max-w-[75%]">
+                                <strong>Staff:</strong> ${msg.message}
+                            </div>
+                        </div>
+                    `;
+                }
+
+            });
+
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+        } catch(error) {
+
+            console.error(error);
+
+            alert("Cannot load messages");
+
         }
+
     }
+
+    async function sendMessage() {
+
+        const messageText = messageInput.value.trim();
+
+        if(messageText === "") {
+            return;
+        }
+
+        try {
+
+            const response = await fetch("/api/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    sender: "Student",
+                    receiver: currentChat,
+                    message: messageText
+                })
+
+            });
+
+            if(response.ok) {
+
+                messageInput.value = "";
+
+                loadMessages();
+
+            } else {
+
+                alert("Failed to send message");
+
+            }
+
+        } catch(error) {
+
+            console.error(error);
+
+            alert("Cannot connect to Spring Boot");
+
+        }
+
+    }
+
+    chatWindow.style.display = "none";
+
 </script>
+
 </body>
 </html>

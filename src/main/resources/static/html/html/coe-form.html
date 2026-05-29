@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Enrollment Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .input-box {
+            width: 100%; padding: 1rem; background-color: #f9fafb;
+            border: 1px solid #d1d5db !important; border-radius: 1rem;
+            font-size: 0.875rem; transition: all 0.2s;
+        }
+        .input-box:focus { outline: none; border-color: #6366f1 !important; ring: 2px solid #a5b4fc; }
+        .error-border { border-color: #ef4444 !important; }
+        .overflow-y-auto { scrollbar-width: none; -ms-overflow-style: none; }
+        .overflow-y-auto::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+<div class="w-full max-w-[375px] bg-white rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col h-[700px] relative border border-gray-100">
+
+    <div class="p-8 pb-5 pt-7">
+        <div class="flex items-center gap-4">
+            <button onclick="window.location.href='dashboard.html'" class="flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100 hover:bg-indigo-100 active:scale-95 transition-all duration-200">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <div>
+                <h1 class="text-2xl font-extrabold text-gray-950 tracking-tighter">Enrollment</h1>
+            </div>
+        </div>
+        <p class="text-gray-500 text-sm mt-3 ml-[64px]">Submit your details to register</p>
+    </div>
+
+    <div class="px-8 mb-6">
+        <div class="flex gap-2 p-1.5 bg-gray-100 rounded-2xl border border-gray-200">
+            <button id="btnOld" onclick="toggleForm('old')" class="flex-1 py-3 rounded-xl font-bold text-xs transition-all duration-300">Old Student</button>
+            <button id="btnNew" onclick="toggleForm('new')" class="flex-1 py-3 rounded-xl font-bold text-xs transition-all duration-300">New Student</button>
+        </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-8 pb-8">
+        <form id="formContent" class="flex flex-col gap-4" onsubmit="handleFormSubmit(event)">
+        </form>
+    </div>
+</div>
+
+<script>
+    const formFields = {
+        old: `
+            <input type="text" placeholder="Full Name" class="input-box req" required>
+            <input type="text" placeholder="Student Status (Regular/Returning)" class="input-box req" required>
+            <div class="grid grid-cols-2 gap-3">
+                <input type="text" placeholder="Year Level" class="input-box req" required>
+                <input type="text" placeholder="Semester" class="input-box req" required>
+            </div>
+            <input type="text" placeholder="Department / Course" class="input-box req" required>
+            <input type="text" placeholder="School I.D." class="input-box req" required>
+            <input type="tel" placeholder="Contact Number" class="input-box req" required>
+        `,
+        new: `
+            <input type="text" placeholder="Full Name" class="input-box req" required>
+            <div class="grid grid-cols-2 gap-3">
+                <input type="text" placeholder="Year Level" class="input-box req" required>
+                <input type="text" placeholder="Semester" class="input-box req" required>
+            </div>
+            <input type="text" placeholder="Previous School Attended" class="input-box req" required>
+            <input type="text" placeholder="Type (Transferee / SHS Graduate)" class="input-box req" required>
+            <input type="text" placeholder="Target Department/Course" class="input-box req" required>
+            <div>
+                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Course Options (1-5)</label>
+                <textarea placeholder="List your 1st - 5th course preferences..." class="input-box h-20 req" required></textarea>
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5">Upload Documents (PDF)</label>
+                <input type="file" accept="application/pdf" class="w-full text-xs p-3.5 border border-dashed border-gray-300 rounded-2xl bg-gray-50 text-gray-500 cursor-pointer req" required>
+            </div>
+            <div class="bg-red-50 p-5 rounded-2xl border border-red-100">
+                <p class="text-[10px] text-red-700 italic leading-relaxed">
+                    <strong class="font-bold">Note:</strong> Please bring original copies of Form 138, Birth Certificate, and Good Moral to the office for verification.
+                </p>
+            </div>
+        `
+    };
+
+    function toggleForm(type) {
+        document.getElementById('formContent').innerHTML = formFields[type] +
+            '<button type="submit" class="mt-2 w-full bg-indigo-950 text-white font-bold py-4 rounded-2xl text-sm hover:bg-black transition active:scale-[0.98] duration-150">Submit Request</button>';
+
+        const activeClass = 'bg-white text-indigo-700 shadow-sm border border-indigo-100';
+        const inactiveClass = 'text-gray-500';
+
+        document.getElementById('btnOld').className = `flex-1 py-3 rounded-xl font-bold text-xs transition-all duration-300 ${type === 'old' ? activeClass : inactiveClass}`;
+        document.getElementById('btnNew').className = `flex-1 py-3 rounded-xl font-bold text-xs transition-all duration-300 ${type === 'new' ? activeClass : inactiveClass}`;
+    }
+
+    function handleFormSubmit(event) {
+        event.preventDefault();
+        const inputs = document.querySelectorAll('.req');
+        let isFormValid = true;
+
+        inputs.forEach(input => {
+            if (input.value.trim() === "") {
+                input.classList.add('error-border');
+                isFormValid = false;
+            } else {
+                input.classList.remove('error-border');
+            }
+        });
+
+        if (isFormValid) {
+            window.location.href = 'request-success.html';
+        } else {
+            alert("Pakisuyong punan ang lahat ng field.");
+        }
+    }
+
+    toggleForm('old');
+</script>
+
+</body>
+</html>

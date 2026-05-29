@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Subject Plotting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .input-box {
+            width: 100%; padding: 1rem; background-color: #f9fafb;
+            border: 1px solid #d1d5db !important; border-radius: 1rem;
+            font-size: 0.875rem; transition: all 0.2s;
+        }
+        .input-box:focus { outline: none; border-color: #6366f1 !important; ring: 2px solid #a5b4fc; }
+        .error-border { border-color: #ef4444 !important; }
+        .overflow-y-auto { scrollbar-width: none; -ms-overflow-style: none; }
+        .overflow-y-auto::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+<div class="w-full max-w-[375px] bg-white rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col h-[700px] relative border border-gray-100">
+
+    <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 p-8 pt-10 text-white">
+        <div class="flex items-center gap-4">
+            <button onclick="window.location.href='dashboard.html'" class="flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-white/10 text-white border border-white/20 hover:bg-white/20 active:scale-95 transition-all duration-200">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+            </button>
+            <h1 class="text-2xl font-extrabold tracking-tight">Plotting</h1>
+        </div>
+        <p class="text-indigo-100 text-sm mt-4 font-medium pl-[64px]">Add subject load details</p>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-8 py-8">
+        <form id="plottingForm" class="space-y-6">
+
+            <div id="subjectList" class="space-y-4">
+                <h2 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Subject Load</h2>
+                <div class="subject-entry p-5 bg-white rounded-3xl border border-gray-200 shadow-sm space-y-3 relative">
+                    <div class="grid grid-cols-2 gap-3">
+                        <input type="text" class="input-box req" placeholder="Class ID">
+                        <select class="input-box">
+                            <option>Major (3 Units)</option>
+                            <option>Minor (2 Units)</option>
+                        </select>
+                    </div>
+                    <input type="text" class="input-box req" placeholder="Subject Description">
+                    <input type="text" class="input-box req" placeholder="Time/Schedule">
+                </div>
+            </div>
+
+            <button type="button" onclick="addSubject()" class="w-full py-4 border-2 border-dashed border-indigo-200 text-indigo-700 rounded-2xl font-bold text-xs hover:bg-indigo-50 transition active:scale-[0.98]">
+                + ADD ANOTHER SUBJECT
+            </button>
+
+            <div class="pt-2">
+                <label class="block text-[10px] font-bold text-gray-400 mb-1.5 uppercase tracking-widest">Reason / Remarks</label>
+                <textarea id="remarks" class="input-box h-24 req" placeholder="Additional notes for advisor..."></textarea>
+            </div>
+
+            <button type="button" onclick="submitPlotting()" class="w-full bg-indigo-950 text-white py-4 rounded-2xl font-bold hover:bg-black transition active:scale-[0.98]">
+                Submit Request
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function addSubject() {
+        const container = document.getElementById('subjectList');
+        const div = document.createElement('div');
+        div.className = 'subject-entry p-5 bg-white rounded-3xl border border-indigo-200 shadow-sm space-y-3 relative mt-4';
+        div.innerHTML = `
+                <button type="button" onclick="this.parentElement.remove()" class="absolute -top-1 -right-1 bg-red-100 text-red-600 rounded-full w-7 h-7 flex items-center justify-center hover:bg-red-200 transition text-lg font-bold shadow-sm">×</button>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" class="input-box req" placeholder="Class ID">
+                    <select class="input-box">
+                        <option>Major (3 Units)</option>
+                        <option>Minor (2 Units)</option>
+                    </select>
+                </div>
+                <input type="text" class="input-box req" placeholder="Subject Description">
+                <input type="text" class="input-box req" placeholder="Time/Schedule">
+            `;
+        container.appendChild(div);
+    }
+
+    function submitPlotting() {
+        const requiredFields = document.querySelectorAll('.req');
+        let isFormValid = true;
+
+        requiredFields.forEach(field => {
+            if (field.value.trim() === "") {
+                field.classList.add('error-border');
+                isFormValid = false;
+            } else {
+                field.classList.remove('error-border');
+            }
+        });
+
+        if (!isFormValid) {
+            alert("Please fill in all the required fields before submitting.");
+            return;
+        }
+
+        // Kung valid ang lahat, proceed to success
+        window.location.href = 'request-success.html';
+    }
+</script>
+</body>
+</html>

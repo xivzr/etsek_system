@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek Digital Request System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Geometric rectangle header */
+        .geo-header {
+            position: relative;
+            height: 130px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #1e3a8a;
+        }
+
+        .rect1 { position: absolute; width: 200px; height: 200px; background: #2563eb; top: -60px; right: -40px; transform: rotate(18deg); border-radius: 6px; }
+        .rect2 { position: absolute; width: 100px; height: 100px; background: rgba(255,255,255,0.08); bottom: -30px; left: 20px; transform: rotate(12deg); border-radius: 4px; }
+        .rect3 { position: absolute; width: 50px; height: 50px; background: rgba(255,255,255,0.12); top: 10px; left: -10px; transform: rotate(-8deg); border-radius: 3px; }
+        .rect4 { position: absolute; width: 120px; height: 10px; background: rgba(255,255,255,0.15); bottom: 20px; right: 30px; transform: rotate(18deg); border-radius: 2px; }
+        .rect-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 28px; background: white; border-radius: 16px 16px 0 0; }
+
+        /* Button press effect */
+        .btn-role { transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease; cursor: pointer; }
+        .btn-role:active { transform: scale(0.93); filter: brightness(0.92); box-shadow: 0 1px 4px rgba(0,0,0,0.18) !important; }
+        .btn-role:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+        /* Ripple */
+        .btn-role { position: relative; overflow: hidden; }
+        .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.35); transform: scale(0); animation: ripple-anim 0.5s linear; pointer-events: none; }
+        @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="w-full max-w-sm bg-white rounded-[3rem] shadow-2xl overflow-hidden aspect-[9/19] flex flex-col relative">
+
+    <!-- Geometric Rectangle Header -->
+    <div class="geo-header">
+        <div class="rect1"></div><div class="rect2"></div><div class="rect3"></div><div class="rect4"></div><div class="rect-floor"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col items-center justify-center px-6 -mt-4">
+
+        <div class="text-blue-600 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+        </div>
+
+        <h1 class="text-3xl font-bold text-gray-800">e-Tsek</h1>
+        <p class="text-blue-900 font-medium mb-8">Digital Request System</p>
+
+        <h2 class="text-gray-600 font-semibold mb-6">Are you Student or Staff?</h2>
+
+        <div class="grid grid-cols-2 gap-4 w-full mb-6">
+            <!-- STUDENT -->
+            <button
+                    class="btn-role bg-blue-400 text-white py-3 rounded-full font-bold shadow-md"
+                    onclick="goTo('login.html', event)">
+                STUDENT
+            </button>
+            <!-- STAFF -->
+            <button
+                    class="btn-role bg-blue-800 text-white py-3 rounded-full font-bold shadow-md"
+                    onclick="goTo('staff-login.html', event)">
+                STAFF
+            </button>
+        </div>
+
+        <p class="text-xs text-gray-400 mb-8 uppercase tracking-widest">Before you log in</p>
+
+        <a href="#" class="text-blue-900 font-bold underline underline-offset-4 hover:text-blue-600">Learn More</a>
+    </div>
+
+    <!-- Footer -->
+    <div class="p-6 border-t flex items-center justify-center gap-2">
+        <img
+                src="uep logo.png"
+                alt="UEP Logo"
+                class="w-8 h-8 rounded-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('uep-fallback').style.display='flex';"
+        >
+        <div id="uep-fallback"
+             style="display:none;"
+             class="w-8 h-8 bg-blue-900 rounded-full items-center justify-center text-white text-[8px] font-bold flex-shrink-0">
+            UEP
+        </div>
+        <span class="text-xs font-bold text-gray-700">University of Eastern Philippines</span>
+    </div>
+</div>
+
+<script>
+    function goTo(url, event) {
+        const btn = event.currentTarget;
+        const circle = document.createElement('span');
+        const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+        const radius = diameter / 2;
+        const rect = btn.getBoundingClientRect();
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${event.clientX - rect.left - radius}px`;
+        circle.style.top  = `${event.clientY - rect.top  - radius}px`;
+        circle.classList.add('ripple');
+        const existing = btn.querySelector('.ripple');
+        if (existing) existing.remove();
+        btn.appendChild(circle);
+
+        setTimeout(() => { window.location.href = url; }, 220);
+    }
+</script>
+</body>
+</html>

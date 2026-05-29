@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-Tsek | Staff Login</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── Geometric header ── */
+    .geo-header {
+      position: relative;
+      height: 90px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1e3a8a;
+    }
+
+    .rect1 {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: #2563eb;
+      top: -60px;
+      right: -40px;
+      transform: rotate(18deg);
+      border-radius: 6px;
+    }
+
+    .rect2 {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.08);
+      bottom: -25px;
+      left: 20px;
+      transform: rotate(12deg);
+      border-radius: 4px;
+    }
+
+    .rect3 {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.12);
+      top: 8px;
+      left: -8px;
+      transform: rotate(-8deg);
+      border-radius: 3px;
+    }
+
+    .rect4 {
+      position: absolute;
+      width: 100px;
+      height: 8px;
+      background: rgba(255,255,255,0.15);
+      bottom: 18px;
+      right: 30px;
+      transform: rotate(18deg);
+      border-radius: 2px;
+    }
+
+    .rect-floor {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: #f3f6fb;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .header-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(100% - 22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 16px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 50%;
+      transition: background 0.15s;
+      line-height: 1;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .header-title {
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .login-card {
+      background: linear-gradient(160deg, #ffffff 60%, #dbeafe 100%);
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 24px rgba(30,58,138,0.10), 0 1px 4px rgba(0,0,0,0.06);
+      padding: 1.5rem 1.5rem 1.75rem;
+      width: 100%;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.3rem;
+      display: block;
+      letter-spacing: 0.02em;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1.5px solid #d1d5db;
+      border-radius: 9999px;
+      padding: 0.55rem 1rem;
+      font-size: 0.8rem;
+      color: #111827;
+      outline: none;
+      background: white;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    .pw-wrap {
+      position: relative;
+    }
+
+    .pw-wrap .field-input {
+      padding-right: 2.8rem;
+    }
+
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    .btn-login {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: linear-gradient(135deg, #3b82f6, #1e40af);
+      color: white;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.75rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.45);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+
+    .btn-login:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-login:active {
+      transform: scale(0.96);
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      transform: scale(0);
+      animation: ripple-anim 0.5s linear;
+      pointer-events: none;
+    }
+
+    @keyframes ripple-anim {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .phone {
+      animation: fadeUp 0.35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="phone w-full max-w-sm bg-[#f3f6fb] rounded-[3rem] shadow-2xl overflow-hidden aspect-[9/19] flex flex-col">
+
+  <!-- HEADER -->
+  <div class="geo-header">
+
+    <div class="rect1"></div>
+    <div class="rect2"></div>
+    <div class="rect3"></div>
+    <div class="rect4"></div>
+    <div class="rect-floor"></div>
+
+    <div class="header-bar">
+
+                <span class="back-btn" onclick="history.back()">
+                    &#8592;
+                </span>
+
+      <span class="header-title">
+                    Staff Login
+                </span>
+
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="flex-1 overflow-y-auto flex flex-col items-center justify-center px-5 py-4 gap-4">
+
+    <div class="login-card">
+
+      <div class="flex flex-col items-center mb-5">
+
+        <div class="text-blue-800 mb-2">
+
+          <svg xmlns="http://www.w3.org/2000/svg"
+               class="h-16 w-16"
+               fill="none"
+               viewBox="0 0 24 24"
+               stroke="currentColor">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+
+          </svg>
+
+        </div>
+
+        <h1 class="text-2xl font-bold text-gray-800">
+          Staff Portal
+        </h1>
+
+        <p class="text-xs text-gray-500 mt-0.5 tracking-wide">
+          Administrator Access
+        </p>
+
+      </div>
+
+      <!-- STAFF ID -->
+      <div class="mb-3">
+
+        <label class="field-label">
+          Staff ID
+        </label>
+
+        <input id="staffId"
+               type="text"
+               class="field-input"
+               placeholder="Enter 6-digit "
+               autocomplete="off"
+               maxlength="6">
+
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="mb-5">
+
+        <label class="field-label">
+          Password
+        </label>
+
+        <div class="pw-wrap">
+
+          <input id="password"
+                 type="password"
+                 class="field-input"
+                 placeholder="03/23/05"
+                 maxlength="8">
+
+          <span class="pw-toggle"
+                onclick="togglePassword()">
+                            👁
+                        </span>
+
+        </div>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button class="btn-login"
+              onclick="handleLogin(event)">
+
+        SIGN IN
+
+      </button>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="px-5 py-4 border-t border-gray-200 bg-white flex items-center justify-center gap-2 flex-shrink-0">
+
+            <span class="text-xs font-bold text-gray-700">
+                University of Eastern Philippines
+            </span>
+
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+  // TOGGLE PASSWORD
+  function togglePassword() {
+
+    const pw = document.getElementById('password');
+
+    pw.type = (pw.type === 'password') ? 'text' : 'password';
+  }
+
+  // STAFF ID = NUMBERS ONLY + 6 DIGITS
+  document.getElementById('staffId').addEventListener('input', function () {
+
+    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+
+  });
+
+  // PASSWORD FORMAT = 00/00/00
+  document.getElementById('password').addEventListener('input', function () {
+
+    let value = this.value.replace(/\D/g, '');
+
+    if (value.length > 2 && value.length <= 4) {
+
+      value = value.slice(0,2) + '/' + value.slice(2);
+
+    }
+
+    else if (value.length > 4) {
+
+      value = value.slice(0,2) + '/' + value.slice(2,4) + '/' + value.slice(4,6);
+    }
+
+    this.value = value.slice(0, 8);
+
+  });
+
+  // LOGIN FUNCTION
+  function handleLogin(event) {
+
+    const btn = event.currentTarget;
+
+    // RIPPLE EFFECT
+    const circle = document.createElement('span');
+
+    const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+
+    const radius = diameter / 2;
+
+    const rect = btn.getBoundingClientRect();
+
+    circle.style.width = circle.style.height = `${diameter}px`;
+
+    circle.style.left = `${event.clientX - rect.left - radius}px`;
+
+    circle.style.top = `${event.clientY - rect.top - radius}px`;
+
+    circle.classList.add('ripple');
+
+    btn.appendChild(circle);
+
+    // INPUT VALUES
+    const id = document.getElementById('staffId').value.trim();
+
+    const password = document.getElementById('password').value.trim();
+
+    // STAFF ID VALIDATION
+    if (!/^\d{6}$/.test(id)) {
+
+      alert('Staff ID must be exactly 6 digits');
+      return;
+    }
+
+    // PASSWORD VALIDATION
+    if (!/^\d{2}\/\d{2}\/\d{2}$/.test(password)) {
+
+      alert('Password must be in format 00/00/00');
+      return;
+    }
+
+    // SUCCESS
+    setTimeout(() => {
+
+      alert('Staff authenticated successfully!');
+
+      window.location.href = 'staff-dashboard.html';
+
+    }, 250);
+  }
+
+</script>
+
+</body>
+</html>

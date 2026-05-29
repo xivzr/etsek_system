@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Tsek | Staff Chat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .geo-header { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .phone { width: 95%; max-width: 800px; min-height: 800px; }
+        .nav-btn { display: flex; flex-direction: column; align-items: center; color: #94a3b8; transition: 0.2s; }
+        .nav-btn.active { color: #2563eb; }
+        .bubble-staff { background: #2563eb; color: white; border-radius: 1rem 1rem 0 1rem; }
+        .bubble-student { background: #f3f4f6; color: #374151; border-radius: 1rem 1rem 1rem 0; }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+<div class="phone bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col relative">
+
+    <!-- Header -->
+    <div class="geo-header relative p-8">
+        <div class="flex items-center justify-between z-10">
+            <h1 class="text-white text-2xl font-bold" id="headerTitle">Messages</h1>
+            <button onclick="document.getElementById('sideMenu').classList.toggle('hidden')" class="text-white bg-white/20 p-2 rounded-full hover:bg-white/30 transition">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu Drawer -->
+    <div id="sideMenu" class="hidden absolute top-24 right-8 bg-white shadow-2xl rounded-2xl p-4 w-48 z-30 border border-gray-100">
+        <ul class="space-y-3 font-bold text-gray-700 text-sm">
+            <li><a href="staff-profile.html" class="hover:text-blue-600 block">Profile & Settings</a></li>
+            <li><a href="staff-history.html" class="hover:text-blue-600 block">History</a></li>
+            <li><a href="index.html" class="text-red-500 border-t pt-2 block">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="flex-1 overflow-hidden flex flex-col p-6">
+
+        <!-- LIST VIEW -->
+        <div id="chatList" class="flex flex-col gap-3">
+            <p class="text-gray-400 font-bold text-[10px] uppercase tracking-widest ml-1 mb-2">Student Inquiries</p>
+
+            <div onclick="openChat('Rence Escala', 'Transcript Request')" class="bg-white p-4 rounded-2xl border border-gray-100 flex items-center gap-4 hover:border-blue-200 hover:shadow-md cursor-pointer transition relative">
+                <div class="absolute top-4 right-4 w-2 h-2 bg-blue-500 rounded-full"></div>
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-bold text-lg">R</div>
+                <div>
+                    <p class="text-sm font-bold text-gray-800">Rence Escala</p>
+                    <p class="text-xs text-gray-500">Transcript - Request status?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONVERSATION VIEW -->
+        <div id="conversation" class="hidden flex-col h-full bg-white rounded-3xl overflow-hidden">
+            <div class="pb-4 border-b flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="closeChat()" class="text-gray-400 font-bold text-xl hover:text-blue-600">←</button>
+                    <div class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center text-white text-sm font-bold" id="convAvatar">R</div>
+                    <p class="text-sm font-bold text-gray-800" id="convName">Rence Escala</p>
+                </div>
+                <button onclick="document.getElementById('historyModal').classList.remove('hidden')" class="text-blue-600 text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 bg-blue-50 px-3 py-1 rounded-full">
+                    History
+                </button>
+            </div>
+
+            <div id="msgContainer" class="flex-1 overflow-y-auto py-4 flex flex-col gap-4">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 text-[10px] font-bold">R</div>
+                    <div class="bubble-student p-4 text-sm max-w-[80%]">Hi, I'd like to check on my Transcript of Records request.</div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t flex gap-2">
+                <input id="chatInput" type="text" placeholder="Reply to student..." class="flex-1 bg-gray-50 rounded-2xl px-4 py-3 text-sm outline-none focus:ring-2 ring-blue-500">
+                <button onclick="sendMessage()" class="bg-blue-800 text-white px-6 rounded-2xl font-bold text-sm hover:bg-blue-900 transition">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="hidden absolute inset-0 bg-black/40 z-50 flex items-center justify-center p-6">
+        <div class="bg-white w-full rounded-3xl p-8 shadow-2xl">
+            <h3 class="font-bold text-gray-800 mb-6">Request History</h3>
+            <div class="text-xs text-gray-600 space-y-4 mb-8">
+                <p class="flex justify-between"><span>May 18</span> <b>Request created</b></p>
+                <p class="flex justify-between"><span>May 20</span> <b>Payment verified</b></p>
+                <p class="flex justify-between"><span>May 22</span> <b>Registrar processed</b></p>
+            </div>
+            <button onclick="document.getElementById('historyModal').classList.add('hidden')" class="w-full bg-gray-100 py-3 rounded-2xl font-bold text-sm text-gray-600 hover:bg-gray-200">Close</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="h-20 bg-white border-t flex justify-around items-center px-4">
+        <a href="staff-dashboard.html" class="nav-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="text-[10px] font-bold uppercase">Home</span></a>
+        <a href="staff-progress.html" class="nav-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="text-[10px] font-bold uppercase">Progress</span></a>
+        <a href="staff-history.html" class="nav-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="text-[10px] font-bold uppercase">History</span></a>
+        <a href="staff-chat.html" class="nav-btn active"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="text-[10px] font-bold uppercase">Chat</span></a>
+    </div>
+</div>
+
+<script>
+    function openChat(name, subject) {
+        document.getElementById('chatList').classList.add('hidden');
+        document.getElementById('conversation').classList.remove('hidden');
+        document.getElementById('headerTitle').textContent = subject;
+    }
+    function closeChat() {
+        document.getElementById('chatList').classList.remove('hidden');
+        document.getElementById('conversation').classList.add('hidden');
+        document.getElementById('headerTitle').textContent = 'Messages';
+    }
+    function sendMessage() {
+        const input = document.getElementById('chatInput');
+        if (!input.value.trim()) return;
+        const container = document.getElementById('msgContainer');
+        container.innerHTML += `<div class="flex gap-2 justify-end"><div class="bubble-staff p-4 text-sm max-w-[80%]">${input.value}</div></div>`;
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+    }
+</script>
+</body>
+</html>
